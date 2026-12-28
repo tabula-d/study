@@ -185,8 +185,8 @@ const bare=s=>s.normalize('NFD').replace(/[\u0300-\u036f\s'/]/g,'').toLowerCase(
 function allWords(){const s=new Map();for(const l of D.lessons)for(const v of l.vocab||[])for(const w of v.words)s.has(w[0])||s.set(w[0],w);for(const m of D.messages)for(const w of m.words||[])s.has(w[0])||s.set(w[0],w);return [...s.values()]}
 function wordsV(){const w=allWords();return `<h1>단어장</h1><p class="sub">${w.length}개</p><input type="search" id="q" aria-label="단어 찾기" placeholder="한자, 병음(성조 없이), 뜻으로 찾기">${quiz(w)}`}
 
-/* 게시판: 글은 집 컴퓨터 서버(idogyeom.info)에 저장된다. 읽기는 누구나, 쓰기는 글쓰기 링크(#w=열쇠)로 연 기기만. */
-const BD='https://idogyeom.info/chinese-board',bk=()=>{try{return localStorage.getItem('zh-board')||''}catch{return ''}};
+/* 게시판: BD(저장할 서버 주소)가 비어 있으면 탭이 나오지 않는다. 읽기는 누구나, 쓰기는 글쓰기 링크(#w=열쇠)로 연 기기만. */
+const BD='',bk=()=>{try{return localStorage.getItem('zh-board')||''}catch{return ''}};
 const api=async(path,o={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),o.slow?300000:12000);try{const r=await fetch(BD+path,{...o,signal:c.signal,headers:{...(o.auth?{'X-Key':bk()}:{}),...o.headers}});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'오류가 났습니다.');return o.raw?r.blob():r.json()}catch(e){throw e instanceof TypeError||e.name==='AbortError'?new Error('게시판 서버에 연결할 수 없습니다. 잠시 뒤에 다시 해 주세요.'):e}finally{clearTimeout(t)}};
 const size=n=>n<1e6?Math.ceil(n/1e3)+'KB':(n/1e6).toFixed(1)+'MB';
 function boardV(){let n='';try{n=localStorage.getItem('zh-name')||''}catch{}
@@ -195,10 +195,10 @@ async function boardLoad(){const l=$('#bl');try{const a=await api('/posts');if(!
 document.addEventListener('submit',async e=>{if(e.target.id!=='bw')return;e.preventDefault();const b=$('#bw .pri'),m=$('#be'),name=$('#bn').value.trim(),text=$('#bt').value.trim(),fs=[...$('#bf').files];if(!text&&!fs.length){m.textContent='내용을 써 주세요.';return}
  b.disabled=true;try{localStorage.setItem('zh-name',name)}catch{}try{const ids=[];for(const f of fs){if(f.size>60*1048576)throw new Error(f.name+': 60MB가 넘습니다.');m.textContent=f.name+' 올리는 중';ids.push((await api('/files?name='+encodeURIComponent(f.name),{method:'POST',body:f,auth:1,slow:1})).id)}
  await api('/posts',{method:'POST',body:JSON.stringify({name,text,files:ids}),auth:1});m.textContent='올렸습니다.';$('#bt').value='';$('#bf').value='';boardLoad()}catch(x){m.textContent=x.message}b.disabled=false});
-function route(){if(!D)return;inkOff();voices();const [,p='home',a,sec]=location.hash.split('/');$$('audio').forEach(x=>x.pause());
- $('main').innerHTML=p==='board'?boardV():p==='lesson'?lessonV(a,sec):p==='messages'?messagesV():p==='words'?wordsV():p==='lessons'?(D.lessons.length===1?lessonV(D.lessons[0].id):lessonsV()):homeV();
+function route(){if(!D)return;if(!BD)$('nav a[href="#/board"]')?.remove();inkOff();voices();const [,p='home',a,sec]=location.hash.split('/');$$('audio').forEach(x=>x.pause());
+ $('main').innerHTML=p==='board'&&BD?boardV():p==='lesson'?lessonV(a,sec):p==='messages'?messagesV():p==='words'?wordsV():p==='lessons'?(D.lessons.length===1?lessonV(D.lessons[0].id):lessonsV()):homeV();
  $$('nav a').forEach(x=>x.classList.toggle('on',x.hash===(p==='lesson'?'#/lessons':'#/'+p)));
- $$('.talk').forEach(t=>{const r=$('.pick',t);if(r)pick(r)});idle();if(p==='board')boardLoad();
+ $$('.talk').forEach(t=>{const r=$('.pick',t);if(r)pick(r)});idle();if(p==='board'&&BD)boardLoad();
  scrollTo(0,0);if(p==='messages'&&a)$('#m'+(+a))?.scrollIntoView();}
 addEventListener('hashchange',()=>{$('#deck').close();route()});
 $('#deck').addEventListener('close',()=>{if($('#deck').open)return;inkOff();$('#deck').innerHTML='';idle()});
