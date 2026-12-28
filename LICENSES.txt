@@ -26,6 +26,8 @@ Some English glosses: CC-CEDICT (CC BY-SA 4.0), https://www.mdbg.net/chinese/dic
 
 Word recordings: Ministry of Education, R.O.C. (Taiwan), Revised Mandarin Chinese Dictionary (CC BY-ND 3.0 TW), via https://www.moedict.tw
 
+Chinese font: AR PL UKai CN, reduced to the characters used here (Arphic Public License, text below)
+
 Stroke data: Make Me a Hanzi / hanzi-writer-data
 
 ARPHIC PUBLIC LICENSE

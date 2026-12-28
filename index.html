@@ -2,11 +2,12 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400..700&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" crossorigin="anonymous" media="print" onload="this.media='all'"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>중국어</title>
 <style>
 /* 색·글꼴·모서리는 이음 패스(ksms-icn-contest-2026/outputs/ieum-pass/web/frontend/css/00_tokens.css)에서 가져왔다. */
-:root{--font:"Pretendard","Noto Sans SC",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-zh:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--font-py:"Segoe UI",-apple-system,system-ui,sans-serif;
+@font-face{font-family:"UKai";src:url("zh-8a298348c0.woff") format("woff");font-display:swap;size-adjust:108%}
+:root{--font:"Pretendard","Noto Sans SC",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-zh:"UKai","Kaiti SC","KaiTi","STKaiti","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--font-py:"Segoe UI",-apple-system,system-ui,sans-serif;
 --blue:#0062f7;--blue-deep:#004fc6;--blue-bright:#2988fe;--blue-soft:#e5f3fe;--blue-tint:#f2f9ff;--ink:#111;--ink-2:#333;--ink-3:#6b6b6b;--line:#dedede;--line-2:#ececec;--bg:#f8f8f8;--surface:#fff;--sunk:#f2f2f2;
 --r-s:6px;--r-m:8px;--r-l:10px;--r-xl:16px;--r-pill:999px;--sh-1:0 0 0 1px var(--line-2);--sh-2:0 6px 20px rgba(13,15,25,.12)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
-[hidden]{display:none!important}[lang=zh]{font-family:var(--font-zh);letter-spacing:0}
+[hidden]{display:none!important}[lang=zh]{font-family:var(--font-zh);letter-spacing:0;font-weight:400!important}
 header{position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:1px solid var(--line-2)}
 nav,main{padding:0 16px}nav{display:flex;gap:24px;white-space:nowrap}
 nav a{display:flex;align-items:center;min-height:46px;color:var(--ink-3);text-decoration:none;font-weight:500;border-bottom:2px solid transparent}nav a.on{color:var(--blue);border-color:var(--blue);font-weight:600}nav svg{display:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
