@@ -50,13 +50,21 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}dt{color:va
 .org{border-top:1px solid var(--line-2);padding:10px 0}.org:last-child{padding-bottom:0}.org b{font-size:19px;margin-right:8px}.org p{margin:6px 0 0}.org a{font-size:13px;color:var(--ink-3)}
 .old{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.old figure{margin:0;text-align:center;font-size:12px;color:var(--ink-3)}.old figure>*:first-child{display:flex;align-items:center;justify-content:center;width:68px;height:68px;border-radius:var(--r-m);background:var(--sunk);padding:8px;object-fit:contain;font-size:46px;line-height:1;color:var(--ink)}
 .kr{color:var(--ink-3)}td .kr{display:inline-block}.nv{font-size:13px;margin-left:6px;white-space:nowrap}
+.lab{color:var(--ink-3);font-size:13px}.bar audio{flex:1 1 220px;height:38px}
+.tabs{position:sticky;top:46px;z-index:1;display:flex;background:var(--bg);border-bottom:1px solid var(--line);margin:8px 0 10px}.tabs a{flex:1;text-align:center;padding:9px 4px;color:var(--ink-3);text-decoration:none;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}.tabs a.on{color:var(--blue);border-color:var(--blue);font-weight:700}
+.seg{display:flex;background:var(--line-2);border-radius:var(--r-m);padding:3px;margin:0 0 8px}.seg a{flex:1;text-align:center;padding:6px;border-radius:var(--r-s);color:var(--ink-3);text-decoration:none;font-weight:500;font-size:14px}.seg a.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(13,15,25,.12)}
+.go{display:block;text-align:center;background:var(--blue-soft);border-radius:var(--r-s);padding:11px;font-weight:600;text-decoration:none;margin:10px 0 0}main .hw{margin:8px 0}
+#deck{border:0;border-radius:var(--r-xl);box-shadow:var(--sh-2);padding:16px;width:min(520px,94vw);max-height:92vh;overflow:auto;color:var(--ink)}#deck::backdrop{background:rgba(13,15,25,.5)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}.top .bar{margin:0}.top .bar button{padding:0 11px}.prog{height:5px;background:var(--line-2);border-radius:99px;overflow:hidden;margin:10px 0}.prog i{display:block;height:100%;background:var(--blue)}
+.card1{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:230px;text-align:center;background:var(--bg);border-radius:var(--r-l);padding:16px;cursor:pointer}.card1 .big{font-size:58px;line-height:1.25;font-family:var(--font-zh)}.card1 .py{font-size:20px}.card1 .mid{font-size:18px}
+.two{display:flex;gap:8px;margin-top:10px}.two button{flex:1;min-height:46px;border-radius:var(--r-s);font-size:15px;font-weight:600}
 input[type=search]{width:100%;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);margin:6px 0}
-@media(min-width:760px){.talk{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.talk>.panel{position:sticky;top:68px;max-height:calc(100vh - 84px);overflow:auto}}
-@media(max-width:759px){.panel{margin:8px}
+@media(min-width:760px){.talk{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.talk>.panel{position:sticky;top:98px;max-height:calc(100vh - 110px);overflow:auto}}
+@media(max-width:759px){.tabs{top:0}.panel{margin:8px}
  header{position:fixed;top:auto;bottom:0;left:0;right:0;border:0;border-top:1px solid var(--line-2);padding-bottom:env(safe-area-inset-bottom)}nav{padding:0;gap:0}nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:58px;border:0;font-size:11px}nav svg{display:block}main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}}
 </style></head><body>
 <form id="lock" hidden><h1>중국어</h1><label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password"><button>열기</button><p id="err" role="alert"></p></form>
-<header hidden><nav><a href="#/home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.5-2M4 12l1 1 1.5-2M4 18l1 1 1.5-2"/></svg>할 일</a><a href="#/lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg>수업</a><a href="#/messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 3.500V16H4z"/></svg>선생님 문자</a><a href="#/words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h13v16H6zM6 4C5 4 4.500 4.700 4.500 5.500v13c0 .8.5 1.500 1.500 1.500M9.500 8.500h6M9.500 12h6"/></svg>단어장</a></nav></header><main></main><dialog id="ink" aria-label="획순"></dialog>
+<header hidden><nav><a href="#/home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.5-2M4 12l1 1 1.5-2M4 18l1 1 1.5-2"/></svg>할 일</a><a href="#/lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg>수업</a><a href="#/messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 3.500V16H4z"/></svg>선생님 문자</a><a href="#/words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h13v16H6zM6 4C5 4 4.500 4.700 4.500 5.500v13c0 .8.5 1.500 1.500 1.500M9.500 8.500h6M9.500 12h6"/></svg>단어장</a></nav></header><main></main><dialog id="ink" aria-label="획순"></dialog><dialog id="deck" aria-label="단어 카드"></dialog>
 <script>/**
  * Hanzi Writer v3.7.3 | https://chanind.github.io/hanzi-writer
  */
@@ -108,8 +116,21 @@ async function ink(zh,py,ko,en){const g=$('#ink');turn++;pens=[];g.classList.rem
  play();
  try{origins??=JSON.parse(new TextDecoder().decode(await dec(D.origins)))}catch{return}
  if(box.isConnected)$('.orgs',g).innerHTML=[...new Set(cs)].map(c=>orgV(c,origins[c])).join('')}
+const say=t=>{const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)};
+/* 단어 카드: 앞면(한자·뜻·소리)을 보고 떠올린 뒤 정답을 확인한다. 모르는 단어만 다시 볼 수 있다. */
+let face='h',cards=[],at1=0,miss=[],open1=false;try{face=localStorage.getItem('zh-face')||'h'}catch{}
+function deal(w){for(let i=w.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[w[i],w[j]]=[w[j],w[i]]}cards=w;at1=0;miss=[];open1=false;const g=$('#deck');if(!g.open)g.showModal();cardV()}
+function cardV(){const g=$('#deck'),w=cards[at1],bt=(k,t,c='')=>`<button${c} data-card="${k}">${t}</button>`;
+ if(!w){g.innerHTML=`<div class="top"><b>${cards.length}개 중 ${cards.length-miss.length}개 맞힘</b>${bt('close','닫기')}</div>${miss.length?`<div class="list">${table(miss.map(x=>[x.ink,x.py,x.ko,x.en]))}</div>`:'<p>모두 맞혔습니다.</p>'}<div class="two">${bt('again','처음부터')}${miss.length?bt('retry',`틀린 ${miss.length}개 다시`,' class="pri"'):''}</div>`;return}
+ const f={h:`<div class="big" lang="zh">${esc(w.ink)}</div>`,k:`<div class="mid">${mean(w.ko,w.en)}</div>`,s:`<div class="mid">소리를 듣고 한자와 병음을 써 보세요</div>`}[face];
+ g.innerHTML=`<div class="top"><b>${at1+1} / ${cards.length}</b><span class="bar">${[['h','한자'],['k','뜻'],['s','소리']].map(([k,t])=>`<button data-face="${k}"${face===k?' class="on"':''} aria-pressed="${face===k}">${t}</button>`).join('')}</span>${bt('close','닫기')}</div><div class="prog"><i style="width:${at1/cards.length*100}%"></i></div>
+ <div class="card1">${open1?`<div class="big">${inkB(w.ink,w.py,w.ko,w.en)}</div><div class="py">${esc(w.py)}</div><div class="mid">${mean(w.ko,w.en)}</div>`:f}</div>
+ <div class="two"><button data-say="${esc(w.ink)}"${face!=='s'&&!open1?' hidden':''}>듣기</button>${open1?bt('no','몰라요')+bt('yes','알아요',' class="pri"'):bt('show','정답 보기',' class="pri"')}</div>`;
+ $('.two .pri',g).focus();if(face==='s'&&!open1)say(w.ink)}
+function cardDo(k){const g=$('#deck');if(k==='close')return g.close();if(k==='show')open1=true;else if(k==='again')return deal([...cards]);else if(k==='retry')return deal([...miss]);else if(cards[at1]){if(k==='no')miss.push(cards[at1]);at1++;open1=false}cardV()}
+$('#deck').addEventListener('keydown',e=>{if($('#ink').open||!cards[at1])return;const k=e.key;if(open1&&k==='ArrowRight')cardDo('yes');else if(open1&&k==='ArrowLeft')cardDo('no')});
 const table=w=>`<table><tbody>${w.map(([h,p,k,e])=>`<tr><td class="h" lang="zh"><span>${inkB(h,p,k,e)}</span></td><td class="p"><span>${esc(p)}</span></td><td class="k"><span>${mean(k,e)}</span></td><td class="s"><button data-say="${esc(h)}">듣기</button></td></tr>`).join('')}</tbody></table>`;
-const quiz=(w)=>`<div class="quiz"><div class="bar"><button data-hide="h" aria-pressed="false">한자 가리기</button><button data-hide="p" aria-pressed="false">병음 가리기</button><button data-hide="k" aria-pressed="false">뜻 가리기</button><button data-mix>순서 섞기</button></div><p class="sub">한자를 누르면 획순과 글자 유래가 나옵니다.</p><div class="list">${table(w)}</div></div>`;
+const quiz=(w,extra='')=>`<div class="quiz"><div class="bar"><button class="pri" data-deck>카드로 외우기</button>${extra}</div><div class="bar"><span class="lab">가리기</span><button data-hide="h" aria-pressed="false">한자</button><button data-hide="p" aria-pressed="false">병음</button><button data-hide="k" aria-pressed="false">뜻</button><button data-mix>섞기</button></div><p class="sub">한자를 누르면 획순과 글자 유래가 나옵니다.</p><div class="list">${table(w)}</div></div>`;
 const view=`<div class="bar"><button data-line="nopy" aria-pressed="false">병음 숨기기</button><button data-line="noko" aria-pressed="false">해석 숨기기</button></div>`;
 const d_=s=>s.replaceAll('-','. ')+'.';
 
@@ -124,17 +145,21 @@ function homeV(){const H=D.home,now=Date.now(),cl=H.classes.filter(c=>+at(c.at)+
  <h2>선생님이 보낸 문자</h2><div class="list">${D.messages.map((m,i)=>[m,i]).reverse().map(([m,i])=>`<div class="row"><div class="who">${when(m.date)} ${m.time}</div><b>${esc(m.title)}</b>${m.lines.some(l=>l.zh)?`<div class="zh" lang="zh">${m.lines.filter(l=>l.zh).map(l=>esc(l.zh)).join('<br>')}</div><div class="ko">${m.lines.filter(l=>l.zh).map(l=>esc(l.ko)).join('<br>')}</div>`:''}${m.words?`<a href="#/messages/${i}">병음과 단어 보기</a>`:''}</div>`).join('')}</div>
  <h2>수업 정보</h2><dl class="card">${H.info.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`}
 function lessonsV(){return `<h1>수업</h1><div class="list" style="margin-top:10px">${[...D.lessons].reverse().map(l=>`<a class="item" href="#/lesson/${l.id}"><span class="no">${+l.id}과</span><div><div class="zh" lang="zh">${esc(l.title)}</div><div class="ko">${esc(l.ko)}</div></div></a>`).join('')}</div>`}
-function lessonV(id){const l=D.lessons.find(x=>x.id===id);if(!l)return lessonsV();
- const ms=D.messages.filter(m=>m.lesson===id),hw=D.home.tasks.filter(t=>t.lesson===id);
- return `<h1 lang="zh">${esc(l.title)}</h1><p class="sub"><span class="py">${esc(l.py)}</span><br>${esc(l.ko)}</p>
- ${hw.length?`<h2>숙제</h2><div class="list">${hw.map(taskV).join('')}</div>`:''}
- ${(l.vocab||[]).map((v,i)=>`<h2 id="v${i}">${esc(v.title)} (${esc(v.page)}쪽)</h2>${v.src?player(v.src):''}${quiz(v.words)}`).join('')}
- ${(l.dialogues||[]).map((v,i)=>`<section><h2 id="d${i}">${esc(v.title)} (${v.page}쪽)</h2>${v.src?player(v.src):''}${view.replace('</div>','<button data-line="nocut" aria-pressed="false">끊어 읽기 숨기기</button></div>')}<p class="sub">문장을 누르면 끊어 읽기와 뜻이, 풀이의 한자를 누르면 획순과 글자 유래가 나옵니다.</p>${talk(v,i)}</section>`).join('')}
- ${l.notes?.length?`<h2>발음과 표기</h2><div class="list">${l.notes.map(([a,b])=>`<div class="row"><b>${esc(a)}</b><br>${esc(b)}</div>`).join('')}</div>`:''}
- ${ms.length?`<h2>이 수업의 선생님 문자</h2><div class="list">${ms.map(m=>`<a class="item" href="#/messages/${D.messages.indexOf(m)}"><div><div class="who">${d_(m.date)}</div>${esc(m.title)}</div></a>`).join('')}</div>`:''}
- <h2>교재와 음원</h2>
- ${(l.books||[]).map((b,i)=>`<details id="b${i}" data-book="${i}"><summary>${esc(b.title)} ${b.pages.length}쪽</summary><p><button data-pdf="${b.pdf}" data-name="${+l.id}과 ${esc(b.title)}.pdf">PDF 받기</button></p>${b.pages.map((p,n)=>`<img class="pg" alt="${esc(b.title)} ${n+1}쪽" width="${p.w}" height="${p.h}" data-src="${p.src}">`).join('')}</details>`).join('')}
- ${(l.audio||[]).map(a=>`<details><summary>${esc(a.title)} ${a.tracks.length}개</summary>${a.tracks.map(t=>`<div class="track"><span>${esc(t.name)}</span>${player(t.src)}</div>`).join('')}</details>`).join('')}`}
+function lessonV(id,sec='v0'){const l=D.lessons.find(x=>x.id===id);if(!l)return lessonsV();
+ const ds=l.dialogues||[],vs=l.vocab||[],n=Math.max(ds.length,vs.length),L=`#/lesson/${id}/`,k=sec[0],i=+sec.slice(1)||0;
+ const tab=(h,t,on)=>`<a href="${L}${h}"${on?' class="on" aria-current="page"':''}>${t}</a>`,unit=k==='v'||k==='d';
+ const v=vs[i],d=ds[i],hw=D.home.tasks.filter(t=>t.lesson===id&&!done[t.id]);
+ const next=(h,t)=>`<a class="go" href="${L}${h}">${t}</a>`;
+ let body='';
+ if(unit){body=`<div class="seg">${v?tab('v'+i,`단어 ${v.words.length}개`,k==='v'):''}${d?tab('d'+i,'대화 문장',k==='d'):''}</div>`;
+  if(k==='v'&&v)body+=`<section id="v${i}">${quiz(v.words,v.src?player(v.src):'')}</section>${d?next('d'+i,'대화 문장 보기'):''}`;
+  if(k==='d'&&d)body+=`<section id="d${i}"><div class="bar">${d.src?player(d.src):''}<span class="lab">숨기기</span><button data-line="nopy" aria-pressed="false">병음</button><button data-line="noko" aria-pressed="false">해석</button><button data-line="nocut" aria-pressed="false">끊어 읽기</button></div><p class="sub">문장을 누르면 끊어 읽기와 뜻이 나옵니다.</p>${talk(d,i)}</section>${i+1<n?next('v'+(i+1),`대화 ${i+2} 단어 보기`):l.notes?.length?next('n','발음 보기'):''}`}
+ else if(k==='n')body=`<div class="list" id="n">${(l.notes||[]).map(([a,b])=>`<div class="row"><b>${esc(a)}</b><br>${esc(b)}</div>`).join('')}</div>`;
+ else body=`${(l.books||[]).map((b,i)=>`<details id="b${i}" data-book="${i}"><summary>${esc(b.title)} ${b.pages.length}쪽</summary><p><button data-pdf="${b.pdf}" data-name="${+l.id}과 ${esc(b.title)}.pdf">PDF 받기</button></p>${b.pages.map((p,n)=>`<img class="pg" alt="${esc(b.title)} ${n+1}쪽" width="${p.w}" height="${p.h}" data-src="${p.src}">`).join('')}</details>`).join('')}
+ ${(l.audio||[]).map(a=>`<details><summary>${esc(a.title)} ${a.tracks.length}개</summary>${a.tracks.map(t=>`<div class="track"><span>${esc(t.name)}</span>${player(t.src)}</div>`).join('')}</details>`).join('')}`;
+ return `<h1 lang="zh">${esc(l.title)}</h1><p class="sub"><span class="py">${esc(l.py)}</span> ${esc(l.ko)}</p>
+ ${hw.length?`<details class="hw"><summary>숙제 ${hw.length}개</summary>${hw.map(taskV).join('')}</details>`:''}
+ <div class="tabs">${Array.from({length:n},(_,j)=>tab('v'+j,`대화 ${j+1}`,unit&&i===j)).join('')}${l.notes?.length?tab('n','발음',k==='n'):''}${tab('b','교재',k==='b')}</div>${body}`}
 function messagesV(at){return `<h1>선생님 문자</h1>${view}${D.messages.map((m,i)=>[m,i]).reverse().map(([m,i])=>`<section id="m${i}"><h2>${esc(m.title)}</h2><p class="sub">${d_(m.date)} ${m.time}</p><div class="card">${lines(m.lines)}${m.note?`<div class="note">${esc(m.note)}</div>`:''}${m.words?`<details><summary>단어 ${m.words.length}개</summary>${table(m.words)}</details>`:''}</div></section>`).join('')}`}
 const bare=s=>s.normalize('NFD').replace(/[\u0300-\u036f\s'/]/g,'').toLowerCase();
 function allWords(){const s=new Map();for(const l of D.lessons)for(const v of l.vocab||[])for(const w of v.words)s.has(w[0])||s.set(w[0],w);for(const m of D.messages)for(const w of m.words||[])s.has(w[0])||s.set(w[0],w);return [...s.values()]}
@@ -142,25 +167,29 @@ function wordsV(){const w=allWords();return `<h1>단어장</h1><p class="sub">${
 
 const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;const i=e.target;io.unobserve(i);try{i.src=await blob(i.dataset.src,'image/webp')}catch{i.alt+=' (불러오지 못함)'}}),{rootMargin:'600px'});
 function route(){if(!D)return;const [,p='home',a,sec]=location.hash.split('/');$$('audio').forEach(x=>x.pause());
- $('main').innerHTML=p==='lesson'?lessonV(a):p==='messages'?messagesV():p==='words'?wordsV():p==='lessons'?lessonsV():homeV();
+ $('main').innerHTML=p==='lesson'?lessonV(a,sec):p==='messages'?messagesV():p==='words'?wordsV():p==='lessons'?lessonsV():homeV();
  $$('nav a').forEach(x=>x.classList.toggle('on',x.hash===(p==='lesson'?'#/lessons':'#/'+p)));
  $$('img[data-src]').forEach(i=>io.observe(i));$$('.talk').forEach(t=>{const r=$('.pick',t);if(r)pick(r)});
- scrollTo(0,0);if(p==='messages'&&a)$('#m'+(+a))?.scrollIntoView();if(sec){const x=document.getElementById(sec);if(x){if(x.tagName==='DETAILS')x.open=true;x.scrollIntoView()}}}
-addEventListener('hashchange',()=>{$('#ink').close();route()});
+ scrollTo(0,0);if(p==='messages'&&a)$('#m'+(+a))?.scrollIntoView();if(sec?.[0]==='b'){const x=document.getElementById(sec);if(x)x.open=true}}
+addEventListener('hashchange',()=>{$('#ink').close();$('#deck').close();route()});
 $('#ink').addEventListener('close',()=>{if($('#ink').open)return;turn++;for(const p of pens)p.cancelQuiz();pens=[];$('#ink').innerHTML=''});
 document.addEventListener('change',e=>{const id=e.target.dataset?.task;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];try{localStorage.setItem(LD,JSON.stringify(done))}catch{}if($('main h1').textContent==='할 일'){const y=scrollY;route();scrollTo(0,y)}else e.target.closest('.task').classList.toggle('done',e.target.checked)});
 document.addEventListener('input',e=>{if(e.target.id!=='q')return;const q=e.target.value.trim(),b=bare(q);$$('.quiz tr').forEach(r=>{const t=$$('td>span',r).map(x=>x.textContent);r.hidden=!!q&&!(t[0].includes(q)||(b&&bare(t[1]).includes(b))||t[2].toLowerCase().includes(q.toLowerCase()))})});
 document.addEventListener('click',async e=>{const b=e.target.closest('button'),td=e.target.closest('td');
  const r=!b&&e.target.closest('.pick');if(r)return pick(r);
  if(e.target.id==='ink')return e.target.close();
+ if(!b&&!open1&&e.target.closest('.card1'))return cardDo('show');
  const cell=!b&&e.target.closest('[data-cell]');if(cell){if(!$('#ink').classList.contains('writing')){turn++;pens[cell.dataset.cell]?.animateCharacter()}return}
  if(!b){if(td)td.classList.toggle('show');return}
  const s=b.dataset;
- if(s.ink)ink(s.ink,s.py,s.ko,s.en);
+ if('deck' in s){const w=$$('tr',b.closest('.quiz')).filter(r=>!r.hidden).map(r=>$('.ink',r).dataset);if(w.length)deal(w.map(x=>({...x})))}
+ else if(s.card)cardDo(s.card);
+ else if(s.face){face=s.face;try{localStorage.setItem('zh-face',face)}catch{}open1=false;cardV()}
+ else if(s.ink)ink(s.ink,s.py,s.ko,s.en);
  else if(s.pen)s.pen==='play'?play():s.pen==='write'?write():$('#ink').close();
  else if(s.audio){b.disabled=true;b.textContent='불러오는 중';try{const u=await blob(s.audio,'audio/mpeg');$$('audio').forEach(x=>x.pause());const a=new Audio(u);a.controls=true;b.replaceWith(a);a.play().catch(()=>{})}catch{b.disabled=false;b.textContent='다시 시도'}}
  else if(s.pdf){b.disabled=true;try{const a=document.createElement('a');a.href=await blob(s.pdf,'application/pdf');a.download=s.name;a.click()}catch{b.textContent='다시 시도'}b.disabled=false}
- else if(s.say){const u=new SpeechSynthesisUtterance(s.say);u.lang='zh-CN';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}
+ else if(s.say){say(s.say)}
  else if(s.hide){const on=b.closest('.quiz').classList.toggle('hide-'+s.hide);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);$$('.show',b.closest('.quiz')).forEach(x=>x.classList.remove('show'))}
  else if('mix' in s){const t=$('tbody',b.closest('.quiz')),r=[...t.children];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}t.append(...r);$$('.show',t).forEach(x=>x.classList.remove('show'))}
  else if(s.line){const on=(b.closest('section')||$('main')).classList.toggle(s.line);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
