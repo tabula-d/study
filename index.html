@@ -65,8 +65,13 @@ input[type=search]{width:100%;min-height:42px;padding:0 14px;border:1px solid va
 @media(min-width:960px){nav,main{padding-left:28px;padding-right:28px}.tabs a{flex:0 1 150px}.seg,.go{max-width:420px}
  .home{display:grid;grid-template:"a c" auto "b c" auto "i c" 1fr/minmax(0,1fr) minmax(0,1.15fr);gap:18px 20px;margin-top:10px}.home h2:first-child,.home .band{margin-top:0}.home>.a{grid-area:a}.home>.b{grid-area:b}.home>.c{grid-area:c}.home>.i{grid-area:i}}
 @media(min-width:1200px){.mails{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:start}}
-@media(min-width:1300px){.quiz .split:has(>#ink){grid-template-columns:minmax(0,1fr) clamp(420px,24vw,600px)}.quiz tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}.quiz tr{border-right:1px solid var(--line-2)}}
+@media(min-width:1300px){.quiz .split:has(>#ink){grid-template-columns:minmax(0,1fr) clamp(420px,24vw,600px)}.quiz tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))}.quiz tr{border-right:1px solid var(--line-2)}}
 @media(min-width:1500px){.home{grid-template:"a b c" auto "i b c" 1fr/minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.5fr)}}
+.pick{position:relative;padding-right:76px}.pick>button{position:absolute;right:12px;top:12px}.nopy .panel .py,.noko .panel .ko{display:inline}
+.chunk{justify-content:flex-start}
+@media(min-width:760px){.tools{display:flex;flex-wrap:wrap;gap:0 24px}.go.same{display:none}}
+@media(min-width:960px){td.h{font-size:24px;white-space:nowrap}.quiz tr{grid-template-columns:100px 104px 1fr auto}.mails td.h{font-size:20px}.mails tr{grid-template-columns:76px 84px 1fr auto}.pick .zh,.panel .full{font-size:23px}.chunk>div{flex:0 1 auto}}
+@media(min-width:1400px){.talk:has(>#ink){grid-template-columns:1.15fr 1fr clamp(400px,28vw,600px)}.talk>#ink{position:sticky;top:98px;max-height:calc(100vh - 110px);overflow:auto}}
 @media(max-width:759px){.tabs{top:0}.panel,tr+#ink{margin:8px}#deck>#ink{margin-top:10px}
  header{position:fixed;top:auto;bottom:0;left:0;right:0;border:0;border-top:1px solid var(--line-2);padding-bottom:env(safe-area-inset-bottom)}nav{padding:0;gap:0}nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:58px;border:0;font-size:11px}nav svg{display:block}main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}}
 </style></head><body>
@@ -91,16 +96,16 @@ const blob=(src,type)=>urls[src]??=dec(src).then(b=>URL.createObjectURL(new Blob
 const player=src=>`<button data-audio="${src}">음원 재생</button>`;
 const lines=a=>a.map(l=>`<div class="row">${l.who?`<div class="who" lang="zh">${esc(l.who)}</div>`:''}<div class="zh" lang="zh">${esc(l.zh)}</div>${l.simp?`<div lang="zh">간체: ${esc(l.simp)}</div>`:''}<div class="py">${esc(l.py)}</div><div class="ko">${esc(l.ko)}</div></div>`).join('');
 const cuts=c=>c.map(x=>`<span class="cut">${esc(x[0])}</span>`).join('');
-const talk=(v,i)=>`<div class="talk" data-talk="${i}"><div class="list">${v.lines.map(([who,zh,py,ko,c],n)=>`<div class="row${c?' pick':''}"${c?` role="button" tabindex="0" aria-pressed="false" data-n="${n}"`:''}><div class="who" lang="zh">${esc(who)}</div><div class="zh" lang="zh">${c?cuts(c):esc(zh)}</div><div class="py">${esc(py)}</div><div class="ko">${esc(ko)}</div></div>`).join('')}</div><div class="panel" aria-live="polite" hidden></div></div>`;
+const talk=(v,i)=>`<div class="talk" data-talk="${i}"><div class="list">${v.lines.map(([who,zh,py,ko,c],n)=>`<div class="row${c?' pick':''}"${c?` role="button" tabindex="0" aria-pressed="false" data-n="${n}"`:''}><div class="who" lang="zh">${esc(who)}</div><div class="zh" lang="zh">${c?cuts(c):esc(zh)}</div><div class="py">${esc(py)}</div><div class="ko">${esc(ko)}</div>${sayB(zh)}</div>`).join('')}</div><div class="panel" aria-live="polite" hidden></div></div>`;
 // 묶음 안의 단어 뜻은 단어장에서 긴 단어부터 맞춰 찾는다.
 function inside(zh){const m=new Map(allWords().map(w=>[w[0],w])),r=new Map();let n=0;for(let i=0;i<zh.length;){let k=Math.min(6,zh.length-i);while(k&&!m.has(zh.substr(i,k)))k--;if(k){const w=zh.substr(i,k);r.set(w,m.get(w));n++}i+=k||1}return n>1?[...r]:[]}
-const wide=matchMedia('(min-width:760px)');
+const wide=matchMedia('(min-width:760px)'),xwide=matchMedia('(min-width:1400px)');
 function place(t){const p=$('.panel',t),r=$('.pick[aria-pressed=true]',t);if(r)wide.matches?t.append(p):r.after(p)}
-function pick(r){const t=r.closest('.talk'),l=D.lessons.find(x=>x.id===location.hash.split('/')[2]),[,zh,,,c]=l.dialogues[t.dataset.talk].lines[r.dataset.n],p=$('.panel',t);inkOff();
+function pick(r){const t=r.closest('.talk'),l=D.lessons.find(x=>x.id===(location.hash.split('/')[2]||D.lessons[0].id)),[,zh,,,c]=l.dialogues[t.dataset.talk].lines[r.dataset.n],p=$('.panel',t);inkOff();
  $$('.pick',t).forEach(x=>x.setAttribute('aria-pressed',x===r));
  p.innerHTML=`<div class="full"><span lang="zh">${cuts(c)}</span> ${sayB(zh)}</div>${c.map(([h,y,k])=>{const w=inside(h),z=h.replace(/[，。？！]$/,''),one=allWords().find(x=>x[0]===z);return `<div class="chunk"><div><b>${inkB(h.replace(/[，。？！]$/,''),y.replace(/[,.?!]$/,''),k,one?.[3])}</b><span class="p">${esc(y.replace(/[,.?!]$/,''))}</span><div>${mean(k,one?.[3])}</div>${w.length?`<div class="ws">${w.map(([a,[,p,k,e]])=>`<span>${inkB(a,p,k,e)}</span><span class="py">${esc(p)}</span><span>${mean(k,e)}</span>`).join('')}</div>`:''}</div>${sayB(h.replace(/[，。？！]$/,''))}</div>`}).join('')}`;
  p.hidden=false;place(t)}
-wide.addEventListener('change',()=>{$$('.talk').forEach(place);inkPlace();idle()});
+for(const m of [wide,xwide])m.addEventListener('change',()=>{$$('.talk').forEach(place);inkPlace();idle()});
 const mean=(ko,en)=>en?`${esc(en)}<span class="kr">${esc(ko)}</span>`:esc(ko);
 const inkB=(zh,py='',ko='',en='')=>`<button class="ink" data-en="${esc(en)}" lang="zh" title="획순과 유래 보기" data-ink="${esc(zh)}" data-py="${esc(py)}" data-ko="${esc(ko)}">${esc(zh)}</button>`;
 const OLD={oracle:'갑골문',bronze:'금문',seal:'소전'};
@@ -108,7 +113,7 @@ const orgV=(c,o)=>o?`<div class="org"><b lang="zh">${esc(c)}</b>${o[0]!==c?`<spa
 let origins,strokes,pens=[],turn=0,from=null;
 /* 획순 칸은 화면에 하나만 둔다. 넓은 화면은 단어 목록 오른쪽, 좁은 화면은 누른 단어 바로 아래. */
 function inkOff(){turn++;for(const p of pens)p.cancelQuiz();pens=[];from=null;$('#ink')?.remove();$$('tr.sel').forEach(x=>x.classList.remove('sel'))}
-function inkPlace(g=$('#ink')){if(!g||!from)return;const k=from.closest('#deck'),c=from.closest('.chunk'),t=from.closest('.split');if(k)k.append(g);else if(c)c.after(g);else if(wide.matches)t.append(g);else from.closest('tr').after(g)}
+function inkPlace(g=$('#ink')){if(!g||!from)return;const k=from.closest('#deck'),c=from.closest('.chunk'),t=from.closest('.split');if(k)k.append(g);else if(c)xwide.matches?from.closest('.talk').append(g):c.after(g);else if(wide.matches)t.append(g);else from.closest('tr').after(g)}
 function idle(){const q=$('.quiz');if(!q||!wide.matches||$('#ink'))return;if(!/hide-/.test(q.className))return ink($('.ink',q),true);const g=document.createElement('aside');g.id='ink';g.innerHTML='<p class="sub">한자를 누르면 여기에 획순과 글자 유래가 나옵니다.</p>';$('.split',q).append(g)}
 async function play(){const n=++turn;$('#ink')?.classList.remove('writing');for(const p of pens){p.cancelQuiz();p.hideCharacter({duration:0})}for(const p of pens){if(n!==turn)return;await p.animateCharacter()}}
 function write(){turn++;$('#ink').classList.add('writing');for(const p of pens)p.quiz({showHintAfterMisses:2})}
@@ -122,7 +127,7 @@ async function ink(b,auto){const {ink:zh,py,ko,en}=b.dataset,side=wide.matches&&
  const m=Math.min(cs.length,3),size=Math.min(200,(g.clientWidth-46-10*(m-1))/m-2|0);box.textContent='';
  pens=cs.map((c,i)=>{const e=document.createElement('div');e.className='cell';e.innerHTML=`<div data-cell="${i}"></div>${strokes[c].strokes.length}획`;box.append(e);
   return HanziWriter.create(e.firstChild,c,{width:size,height:size,padding:8,showCharacter:false,strokeColor:'#222',outlineColor:'#ddd',highlightColor:'#2988fe',drawingColor:'#222',drawingWidth:18,strokeAnimationSpeed:1.2,delayBetweenStrokes:200,charDataLoader:(x,ok)=>ok(strokes[x])})});
- play();if(!side&&!auto)g.scrollIntoView({block:'nearest'});
+ play();if(!side&&!auto&&!g.matches('.talk>#ink'))g.scrollIntoView({block:'nearest'});
  try{origins??=JSON.parse(new TextDecoder().decode(await dec(D.origins)))}catch{return}
  if(box.isConnected)$('.orgs',g).innerHTML=[...new Set(cs)].map(c=>orgV(c,origins[c])).join('')}
 /* 듣기: 교재 음원과 사전 녹음만 쓴다. 브라우저 음성은 중국어가 없으면 한국어로 읽어서 쓰지 않는다. 녹음이 없으면 버튼을 만들지 않는다. */
@@ -142,7 +147,7 @@ function cardV(){inkOff();const g=$('#deck'),w=cards[at1],bt=(k,t,c='')=>`<butto
 function cardDo(k){const g=$('#deck');if(k==='close')return g.close();if(k==='show')open1=true;else if(k==='again')return deal([...cards]);else if(k==='retry')return deal([...miss]);else if(cards[at1]){if(k==='no')miss.push(cards[at1]);at1++;open1=false}cardV()}
 $('#deck').addEventListener('keydown',e=>{if(!cards[at1])return;const k=e.key;if(open1&&k==='ArrowRight')cardDo('yes');else if(open1&&k==='ArrowLeft')cardDo('no')});
 const table=(w,c='')=>`<div class="split"><div class="${c}"><table><tbody>${w.map(([h,p,k,e])=>`<tr><td class="h" lang="zh"><span>${inkB(h,p,k,e)}</span></td><td class="p"><span>${esc(p)}</span></td><td class="k"><span>${mean(k,e)}</span></td><td class="s">${sayB(h.replace(/[，。？！]$/,''))}</td></tr>`).join('')}</tbody></table></div></div>`;
-const quiz=(w,extra='')=>`<div class="quiz"><div class="bar"><button class="pri" data-deck>카드로 외우기</button>${extra}</div><div class="bar"><span class="lab">가리기</span><button data-hide="h" aria-pressed="false">한자</button><button data-hide="p" aria-pressed="false">병음</button><button data-hide="k" aria-pressed="false">뜻</button><button data-mix>섞기</button></div><p class="sub">한자를 누르면 획순과 글자 유래가 나옵니다.</p>${table(w,'list')}</div>`;
+const quiz=(w,extra='')=>`<div class="quiz"><div class="tools"><div class="bar"><button class="pri" data-deck>카드로 외우기</button>${extra}</div><div class="bar"><span class="lab">가리기</span><button data-hide="h" aria-pressed="false">한자</button><button data-hide="p" aria-pressed="false">병음</button><button data-hide="k" aria-pressed="false">뜻</button><button data-mix>섞기</button></div></div><p class="sub">한자를 누르면 획순과 글자 유래가 나옵니다.</p>${table(w,'list')}</div>`;
 const view=`<div class="bar"><button data-line="nopy" aria-pressed="false">병음 숨기기</button><button data-line="noko" aria-pressed="false">해석 숨기기</button></div>`;
 const d_=s=>s.replaceAll('-','. ')+'.';
 
@@ -164,7 +169,7 @@ function lessonV(id,sec='v0'){const l=D.lessons.find(x=>x.id===id);if(!l)return 
  const next=(h,t)=>`<a class="go" href="${L}${h}">${t}</a>`;
  let body='';
  if(unit){body=`<div class="seg">${v?tab('v'+i,`단어 ${v.words.length}개`,k==='v'):''}${d?tab('d'+i,'대화 문장',k==='d'):''}</div>`;
-  if(k==='v'&&v)body+=`<section id="v${i}">${quiz(v.words,v.src?player(v.src):'')}</section>${d?next('d'+i,'대화 문장 보기'):''}`;
+  if(k==='v'&&v)body+=`<section id="v${i}">${quiz(v.words,v.src?player(v.src):'')}</section>${d?next('d'+i,'대화 문장 보기').replace('"go"','"go same"'):''}`;
   if(k==='d'&&d)body+=`<section id="d${i}"><div class="bar">${d.src?player(d.src):''}<span class="lab">숨기기</span><button data-line="nopy" aria-pressed="false">병음</button><button data-line="noko" aria-pressed="false">해석</button><button data-line="nocut" aria-pressed="false">끊어 읽기</button></div><p class="sub">문장을 누르면 끊어 읽기와 뜻이 나옵니다.</p>${talk(d,i)}</section>${i+1<n?next('v'+(i+1),`대화 ${i+2} 단어 보기`):l.notes?.length?next('n','발음 보기'):''}`}
  else body=`<div class="list" id="n">${(l.notes||[]).map(([a,b])=>`<div class="row"><b>${esc(a)}</b><br>${esc(b)}</div>`).join('')}</div>`;
  return `<h1 lang="zh">${esc(l.title)}</h1><p class="sub"><span class="py">${esc(l.py)}</span> ${esc(l.ko)}</p>
@@ -176,7 +181,7 @@ function allWords(){const s=new Map();for(const l of D.lessons)for(const v of l.
 function wordsV(){const w=allWords();return `<h1>단어장</h1><p class="sub">${w.length}개</p><input type="search" id="q" aria-label="단어 찾기" placeholder="한자, 병음(성조 없이), 뜻으로 찾기">${quiz(w)}`}
 
 function route(){if(!D)return;inkOff();voices();const [,p='home',a,sec]=location.hash.split('/');$$('audio').forEach(x=>x.pause());
- $('main').innerHTML=p==='lesson'?lessonV(a,sec):p==='messages'?messagesV():p==='words'?wordsV():p==='lessons'?lessonsV():homeV();
+ $('main').innerHTML=p==='lesson'?lessonV(a,sec):p==='messages'?messagesV():p==='words'?wordsV():p==='lessons'?(D.lessons.length===1?lessonV(D.lessons[0].id):lessonsV()):homeV();
  $$('nav a').forEach(x=>x.classList.toggle('on',x.hash===(p==='lesson'?'#/lessons':'#/'+p)));
  $$('.talk').forEach(t=>{const r=$('.pick',t);if(r)pick(r)});idle();
  scrollTo(0,0);if(p==='messages'&&a)$('#m'+(+a))?.scrollIntoView();}
