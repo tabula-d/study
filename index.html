@@ -39,6 +39,7 @@ details tr{padding:0}
 .hide-h td.h:not(.show) span,.hide-p td.p:not(.show) span,.hide-k td.k:not(.show) span{visibility:hidden}
 .hide-h td.h:not(.show),.hide-p td.p:not(.show),.hide-k td.k:not(.show){background:var(--sunk);cursor:pointer}
 .nopy .py,.noko .ko{display:none}
+.crumb{margin:0 0 2px;font-size:14px}.crumb a{display:inline-block;padding:6px 8px 6px 0;text-decoration:none}.crumb a::after{content:'›';margin-left:8px;color:var(--ink-3)}
 .gram{columns:360px;column-gap:10px}.gram .card{break-inside:avoid;margin:0 0 10px}.gram h2{margin:0;font-size:17px}.gram .hd .sub{margin:0;white-space:nowrap}.gram .card>p{margin:4px 0 8px}.gram .card>.row:first-of-type{padding-top:9px;border-top:1px solid var(--line-2)}
 audio{width:100%;max-width:420px;height:44px;display:block}
 section{scroll-margin-top:68px}main details{scroll-margin-top:68px;padding:0 16px;margin:0 0 8px}summary{cursor:pointer;font-weight:600;padding:11px 0}details[open]{padding-bottom:12px}
@@ -262,7 +263,7 @@ function lessonV(id,sec='v0'){const l=D.lessons.find(x=>x.id===id);if(!l)return 
  else if(k==='g')body=`<div class="gram" id="g">${(l.grammar||[]).map(([t,p,x,ex])=>`<section class="card"><div class="hd"><h2>${esc(t)}</h2><span class="sub">${esc(p)}</span></div><p>${esc(x)}</p>${lines(ex.map(([zh,py,ko])=>({zh,py,ko})))}</section>`).join('')}</div>`;
  else if(k==='x'&&l.more)body=`<section id="x"><p class="sub">${esc(l.more.title)}에 교재 단어 말고 더 나온 단어 ${l.more.words.length}개</p>${quiz(l.more.words)}</section>`;
  else body=`<div class="list" id="n">${(l.notes||[]).map(([a,b])=>`<div class="row"><b>${esc(a)}</b><br>${esc(b)}</div>`).join('')}</div>`;
- return `<h1 lang="zh">${esc(l.title)}</h1><p class="sub"><span class="py">${esc(l.py)}</span> ${esc(l.ko)}</p>
+ return `<p class="crumb"><a href="#/lessons">수업 목록</a> <b>${+l.id}과</b></p><h1 lang="zh">${esc(l.title)}</h1><p class="sub"><span class="py">${esc(l.py)}</span> ${esc(l.ko)}</p>
  ${hw.length?`<details class="hw"><summary>숙제 ${hw.length}개</summary>${hw.map(taskV).join('')}</details>`:''}
  <div class="tabs">${Array.from({length:n},(_,j)=>tab('v'+j,`대화 ${j+1}`,unit&&i===j)).join('')}${l.grammar?.length?tab('g','문법',k==='g'):''}${l.more?tab('x','추가 단어',k==='x'):''}${l.notes?.length?tab('n','발음',k==='n'):''}</div>${body}`}
 function messagesV(){const H=D.home,cl=H.classes.filter(c=>+at(c.at)+36e5>Date.now());return `<h1>선생님</h1><div class="card" style="margin-top:10px"><dl>${cl.map((c,i)=>`<dt>${i?'':'다음 수업'}</dt><dd>${when(c.at)} ${esc(c.text)}</dd>`).join('')||'<dt>다음 수업</dt><dd>아직 정해지지 않았습니다.</dd>'}${H.info.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div><h2>보내신 문자</h2>${view}<div class="mails">${D.messages.map((m,i)=>[m,i]).reverse().map(([m,i])=>`<section id="m${i}"><h2>${esc(m.title)}</h2><p class="sub">${d_(m.date)} ${m.time}</p><div class="card">${lines(m.lines)}${m.note?`<div class="note">${esc(m.note)}</div>`:''}${m.words?`<details><summary>단어 ${m.words.length}개</summary>${table(m.words)}</details>`:''}</div></section>`).join('')}</div>`}
@@ -281,7 +282,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='bw')return;e.prev
  b.disabled=true;try{localStorage.setItem('zh-name',name)}catch{}try{const ids=[];for(const f of fs){if(f.size>60*1048576)throw new Error(f.name+': 60MB가 넘습니다.');m.textContent=f.name+' 올리는 중';ids.push((await api('/files?name='+encodeURIComponent(f.name),{method:'POST',body:f,auth:1,slow:1})).id)}
  await api('/posts',{method:'POST',body:JSON.stringify({name,text,files:ids}),auth:1});m.textContent='올렸습니다.';$('#bt').value='';$('#bf').value='';boardLoad()}catch(x){m.textContent=x.message}b.disabled=false});
 function route(){if(!D)return;if(!BD)$('nav a[href="#/board"]')?.remove();inkOff();hush();voices();const [,q,a,sec]=location.hash.split('/'),p=q||'home',top=p==='home',cal=p==='cal',fcb=p==='fcb',cur=top?0:cal?1:fcb?3:2;$('header').hidden=top||cal||fcb;if(!cal){edit=null;mon='';sel=day()}else if(KEEP){KEEP=0;setTimeout(()=>$('.evf').scrollIntoView({block:'center'}))}if(p==='lesson'&&/^[vd]/.test(sec||''))ls('st-last',location.hash);document.title=top?'개인 공부':cal?'일정 | 개인 공부':fcb?'FCB 금융학회 | 개인 공부':'중국어 | 개인 공부';$$('.subj a').forEach((x,i)=>{const on=i===cur;x.classList.toggle('on',on);on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});$$('audio').forEach(x=>x.pause());
- $('main').innerHTML=p==='board'&&BD?boardV():p==='lesson'?lessonV(a,sec):p==='messages'?messagesV():cal?calV():fcb?'<h1>FCB 금융학회</h1>':p==='words'?wordsV():p==='lessons'?(D.lessons.length===1?lessonV(D.lessons[0].id):lessonsV()):homeV();
+ $('main').innerHTML=p==='board'&&BD?boardV():p==='lesson'?lessonV(a,sec):p==='messages'?messagesV():cal?calV():fcb?'<h1>FCB 금융학회</h1>':p==='words'?wordsV():p==='lessons'?lessonsV():homeV();
  $$('nav a').forEach(x=>x.classList.toggle('on',x.hash===(p==='lesson'?'#/lessons':'#/'+p)));
  $$('.talk').forEach(t=>{const r=$('.pick',t);if(r)pick(r)});idle();missB();if(p==='board'&&BD)boardLoad();
  scrollTo(0,0);if(p==='messages'&&a)$('#m'+(+a))?.scrollIntoView();}
