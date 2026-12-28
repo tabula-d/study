@@ -25,12 +25,18 @@ section{scroll-margin-top:90px}details{scroll-margin-top:60px;border-top:1px sol
 .next{font-size:22px;font-weight:700;margin:0}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{color:#666}dd{margin:0}.said{white-space:pre-line}
 .item{display:block;border-top:1px solid #e6e6e6;padding:14px 0;color:inherit;text-decoration:none}
 #lock{max-width:340px;margin:20vh auto;padding:0 16px}#lock input{width:100%;padding:10px;border:1px solid #bbb;border-radius:6px;margin:8px 0}#lock button{width:100%;padding:10px}#err{color:#a3262a;min-height:1.6em}
+.pick{cursor:pointer;padding-left:10px;padding-right:8px;border-left:3px solid transparent}.pick:hover{background:#f7f7f7}.pick[aria-pressed=true]{background:#f7f7f7;border-left-color:#a3262a}
+.cut:not(:last-child)::after{content:"/";color:#a3262a;margin:0 5px;font-weight:400}.nocut .pick .cut::after{content:none}
+.panel{border:1px solid #ddd;border-radius:6px;padding:14px 16px;background:#fff}.panel .full{font-size:21px;line-height:1.6;margin-bottom:8px}
+.chunk{display:flex;gap:10px;align-items:flex-start;border-top:1px solid #e6e6e6;padding:9px 0}.chunk>div{flex:1}.chunk b{font-size:19px;font-weight:600;line-height:1.4}.chunk .p{color:#a3262a;margin-left:8px}.chunk .w{color:#666;font-size:14px}.chunk button,.panel .full button{padding:2px 8px;font-size:13px;white-space:nowrap}
+@media(min-width:760px){.talk{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.talk>.panel{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}}
+@media(max-width:759px){.panel{margin:0 0 12px}}
 input[type=search]{width:100%;padding:9px;border:1px solid #bbb;border-radius:6px;margin:8px 0}
 </style></head><body>
 <form id="lock" hidden><h1>중국어</h1><label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password"><button>열기</button><p id="err" role="alert"></p></form>
 <header hidden><nav><a href="#/home">할 일</a><a href="#/lessons">수업</a><a href="#/messages">선생님 문자</a><a href="#/words">단어장</a></nav></header><main></main>
 <script>
-const SALT='dadbe76b92555dca89dcc3649c172921',ITER=600000,DATA='d/a81dffe0803bad6da58a3f87.bin',LS='zh-key';
+const SALT='dadbe76b92555dca89dcc3649c172921',ITER=600000,DATA='d/dc4fc3728a8023e829eeaee1.bin',LS='zh-key';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let key,D,urls={};
@@ -44,6 +50,17 @@ $('#lock').onsubmit=async e=>{e.preventDefault();const b=$('#lock button');b.dis
 
 const player=src=>`<button data-audio="${src}">음원 재생</button>`;
 const lines=a=>a.map(l=>l.text?`<div class="row">${esc(l.text)}</div>`:`<div class="row">${l.who?`<div class="who" lang="zh">${esc(l.who)}</div>`:''}<div class="zh" lang="zh">${esc(l.zh)}</div>${l.simp?`<div lang="zh">간체: ${esc(l.simp)}</div>`:''}<div class="py">${esc(l.py)}</div><div class="ko">${esc(l.ko)}</div></div>`).join('');
+const cuts=c=>c.map(x=>`<span class="cut">${esc(x[0])}</span>`).join('');
+const talk=(v,i)=>`<div class="talk" data-talk="${i}"><div>${v.lines.map(([who,zh,py,ko,c],n)=>`<div class="row${c?' pick':''}"${c?` role="button" tabindex="0" aria-pressed="false" data-n="${n}"`:''}><div class="who" lang="zh">${esc(who)}</div><div class="zh" lang="zh">${c?cuts(c):esc(zh)}</div><div class="py">${esc(py)}</div><div class="ko">${esc(ko)}</div></div>`).join('')}</div><div class="panel" aria-live="polite" hidden></div></div>`;
+// 묶음 안의 단어 뜻은 단어장에서 긴 단어부터 맞춰 찾는다.
+function inside(zh){const m=new Map(allWords().map(w=>[w[0],w[2]])),r=new Map();let n=0;for(let i=0;i<zh.length;){let k=Math.min(6,zh.length-i);while(k&&!m.has(zh.substr(i,k)))k--;if(k){const w=zh.substr(i,k);r.set(w,m.get(w));n++}i+=k||1}return n>1?[...r]:[]}
+const wide=matchMedia('(min-width:760px)');
+function place(t){const p=$('.panel',t),r=$('.pick[aria-pressed=true]',t);if(r)wide.matches?t.append(p):r.after(p)}
+function pick(r){const t=r.closest('.talk'),l=D.lessons.find(x=>x.id===location.hash.split('/')[2]),[,zh,,,c]=l.dialogues[t.dataset.talk].lines[r.dataset.n],p=$('.panel',t);
+ $$('.pick',t).forEach(x=>x.setAttribute('aria-pressed',x===r));
+ p.innerHTML=`<div class="full"><span lang="zh">${cuts(c)}</span> <button data-say="${esc(zh)}">듣기</button></div>${c.map(([h,y,k])=>{const w=inside(h);return `<div class="chunk"><div><b lang="zh">${esc(h.replace(/[，。？！]$/,''))}</b><span class="p">${esc(y.replace(/[,.?!]$/,''))}</span><div>${esc(k)}</div>${w.length?`<div class="w">${w.map(([a,b])=>`<span lang="zh">${esc(a)}</span> ${esc(b)}`).join(' · ')}</div>`:''}</div><button data-say="${esc(h)}">듣기</button></div>`}).join('')}`;
+ p.hidden=false;place(t)}
+wide.addEventListener('change',()=>$$('.talk').forEach(place));
 const table=w=>`<table><tbody>${w.map(([h,p,k])=>`<tr><td class="h" lang="zh"><span>${esc(h)}</span></td><td class="p"><span>${esc(p)}</span></td><td class="k"><span>${esc(k)}</span></td><td class="s"><button data-say="${esc(h)}">듣기</button></td></tr>`).join('')}</tbody></table>`;
 const quiz=(w)=>`<div class="quiz"><div class="bar"><button data-hide="h" aria-pressed="false">한자 가리기</button><button data-hide="p" aria-pressed="false">병음 가리기</button><button data-hide="k" aria-pressed="false">뜻 가리기</button><button data-mix>순서 섞기</button></div>${table(w)}</div>`;
 const view=`<div class="bar"><button data-line="nopy" aria-pressed="false">병음 숨기기</button><button data-line="noko" aria-pressed="false">해석 숨기기</button></div>`;
@@ -65,7 +82,7 @@ function lessonV(id){const l=D.lessons.find(x=>x.id===id);if(!l)return lessonsV(
  return `<h1 lang="zh">${esc(l.title)}</h1><p class="sub">${esc(l.py)}<br>${esc(l.ko)}</p>
  ${hw.length?`<h2>숙제</h2>${hw.map(taskV).join('')}`:''}
  ${(l.vocab||[]).map((v,i)=>`<h2 id="v${i}">${esc(v.title)} (${esc(v.page)}쪽)</h2>${v.src?player(v.src):''}${quiz(v.words)}`).join('')}
- ${(l.dialogues||[]).map((v,i)=>`<section><h2 id="d${i}">${esc(v.title)} (${v.page}쪽)</h2>${v.src?player(v.src):''}${view}${lines(v.lines.map(([who,zh,py,ko])=>({who,zh,py,ko})))}</section>`).join('')}
+ ${(l.dialogues||[]).map((v,i)=>`<section><h2 id="d${i}">${esc(v.title)} (${v.page}쪽)</h2>${v.src?player(v.src):''}${view.replace('</div>','<button data-line="nocut" aria-pressed="false">끊어 읽기 숨기기</button></div>')}<p class="sub">문장을 누르면 끊어 읽기와 뜻이 나옵니다.</p>${talk(v,i)}</section>`).join('')}
  ${l.notes?.length?`<h2>발음과 표기</h2>${l.notes.map(([a,b])=>`<div class="row"><b>${esc(a)}</b><br>${esc(b)}</div>`).join('')}`:''}
  ${ms.length?`<h2>이 수업의 선생님 문자</h2>${ms.map(m=>`<a class="item" href="#/messages/${D.messages.indexOf(m)}"><div class="who">${d_(m.date)}</div>${esc(m.title)}</a>`).join('')}`:''}
  <h2>교재와 음원</h2>
@@ -80,12 +97,13 @@ const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)
 function route(){if(!D)return;const [,p='home',a,sec]=location.hash.split('/');$$('audio').forEach(x=>x.pause());
  $('main').innerHTML=p==='lesson'?lessonV(a):p==='messages'?messagesV():p==='words'?wordsV():p==='lessons'?lessonsV():homeV();
  $$('nav a').forEach(x=>x.classList.toggle('on',x.hash===(p==='lesson'?'#/lessons':'#/'+p)));
- $$('img[data-src]').forEach(i=>io.observe(i));
+ $$('img[data-src]').forEach(i=>io.observe(i));$$('.talk').forEach(t=>{const r=$('.pick',t);if(r)pick(r)});
  scrollTo(0,0);if(p==='messages'&&a)$('#m'+(+a))?.scrollIntoView();if(sec){const x=document.getElementById(sec);if(x){if(x.tagName==='DETAILS')x.open=true;x.scrollIntoView()}}}
 addEventListener('hashchange',route);
 document.addEventListener('change',e=>{const id=e.target.dataset?.task;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];try{localStorage.setItem(LD,JSON.stringify(done))}catch{}if($('main h1').textContent==='할 일'){const y=scrollY;route();scrollTo(0,y)}else e.target.closest('.task').classList.toggle('done',e.target.checked)});
 document.addEventListener('input',e=>{if(e.target.id!=='q')return;const q=e.target.value.trim(),b=bare(q);$$('.quiz tr').forEach(r=>{const t=$$('td span',r).map(x=>x.textContent);r.hidden=!!q&&!(t[0].includes(q)||(b&&bare(t[1]).includes(b))||t[2].includes(q))})});
 document.addEventListener('click',async e=>{const b=e.target.closest('button'),td=e.target.closest('td');
+ const r=!b&&e.target.closest('.pick');if(r)return pick(r);
  if(!b){if(td)td.classList.toggle('show');return}
  const s=b.dataset;
  if(s.audio){b.disabled=true;b.textContent='불러오는 중';try{const u=await blob(s.audio,'audio/mpeg');$$('audio').forEach(x=>x.pause());const a=new Audio(u);a.controls=true;b.replaceWith(a);a.play().catch(()=>{})}catch{b.disabled=false;b.textContent='다시 시도'}}
@@ -95,5 +113,6 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button'),t
  else if('mix' in s){const t=$('tbody',b.closest('.quiz')),r=[...t.children];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}t.append(...r);$$('.show',t).forEach(x=>x.classList.remove('show'))}
  else if(s.line){const on=(b.closest('section')||$('main')).classList.toggle(s.line);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
 });
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.pick')){e.preventDefault();pick(e.target)}});
 (async()=>{let k;try{k=localStorage.getItem(LS)}catch{}if(k)try{return await open_(Uint8Array.from(atob(k),c=>c.charCodeAt(0)))}catch(x){if(x.message==='net'||x instanceof TypeError)return lock('자료를 불러오지 못했습니다. 새로고침해 보세요.')}lock()})();
 </script></body></html>
