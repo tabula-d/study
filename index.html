@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400..700&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" crossorigin="anonymous" media="print" onload="this.media='all'"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>중국어</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400..700&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" crossorigin="anonymous" media="print" onload="this.media='all'"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>개인 공부</title>
 <style>
 /* 색·글꼴·모서리는 이음 패스(ksms-icn-contest-2026/outputs/ieum-pass/web/frontend/css/00_tokens.css)에서 가져왔다. */
 @font-face{font-family:"UKai";src:url("zh-8a298348c0.woff") format("woff");font-display:swap;size-adjust:108%}
@@ -8,6 +8,9 @@
 --r-s:6px;--r-m:8px;--r-l:10px;--r-xl:16px;--r-pill:999px;--sh-1:0 0 0 1px var(--line-2);--sh-2:0 6px 20px rgba(13,15,25,.12)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}[lang=zh]{font-family:var(--font-zh);letter-spacing:0;font-weight:400!important}
+/* 맨 위 과목 줄(전체·중국어…)은 스크롤하면 올라가고, 과목 안 메뉴(header)만 붙어 있다 */
+.subj{display:flex;align-items:center;gap:6px;padding:10px 16px;background:var(--surface);overflow-x:auto;white-space:nowrap}.subj b{font-size:16px;letter-spacing:-.02em;margin-right:10px}.subj a{padding:5px 14px;border-radius:var(--r-pill);color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:600;background:var(--sunk)}.subj a.on{background:var(--ink);color:#fff}
+.all{display:grid;gap:18px 20px;margin-top:10px}.all>*{min-width:0}.all h2:first-child{margin-top:0}.sc h3{font-size:19px;margin:0 0 6px}.sc h3 a{color:inherit;text-decoration:none}.sc dl{margin:0 0 12px}.sc .bar{margin:0}.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-s);color:var(--ink-2);text-decoration:none;font-weight:600;font-size:14px}.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
 header{position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:1px solid var(--line-2)}
 nav,main{padding:0 16px}nav{display:flex;gap:24px;white-space:nowrap}
 nav a{display:flex;align-items:center;min-height:46px;color:var(--ink-3);text-decoration:none;font-weight:500;border-bottom:2px solid transparent}nav a.on{color:var(--blue);border-color:var(--blue);font-weight:600}nav svg{display:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -63,7 +66,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}dt{color:va
 input[type=search]{width:100%;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);margin:6px 0}
 @media(min-width:760px){.talk{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.talk>.panel{position:sticky;top:98px;max-height:calc(100vh - 110px);overflow:auto}}
 /* 넓은 모니터: 가운데에 몰아 두지 않고 옆으로 나눠 놓는다 */
-@media(min-width:960px){nav,main{padding-left:28px;padding-right:28px}.tabs a{flex:0 1 150px}.seg,.go{max-width:420px}
+@media(min-width:960px){nav,main,.subj{padding-left:28px;padding-right:28px}.all{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}.tabs a{flex:0 1 150px}.seg,.go{max-width:420px}
  .home{display:grid;grid-template:"a c" auto "b c" auto "i c" 1fr/minmax(0,1fr) minmax(0,1.15fr);gap:18px 20px;margin-top:10px}.home h2:first-child,.home .band{margin-top:0}.home>.a{grid-area:a}.home>.b{grid-area:b}.home>.c{grid-area:c}.home>.i{grid-area:i}}
 @media(min-width:1200px){.mails{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:start}}
 @media(min-width:1300px){.quiz .split:has(>#ink){grid-template-columns:minmax(0,1fr) clamp(420px,24vw,600px)}.quiz tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))}.quiz tr{border-right:1px solid var(--line-2)}}
@@ -79,7 +82,8 @@ input[type=search]{width:100%;min-height:42px;padding:0 14px;border:1px solid va
  header{position:fixed;top:auto;bottom:0;left:0;right:0;border:0;border-top:1px solid var(--line-2);padding-bottom:env(safe-area-inset-bottom)}nav{padding:0;gap:0}nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:58px;border:0;font-size:11px}nav svg{display:block}main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}}
 </style></head><body>
 
-<header><nav><a href="#/home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.5-2M4 12l1 1 1.5-2M4 18l1 1 1.5-2"/></svg>할 일</a><a href="#/lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg>수업</a><a href="#/messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 3.500V16H4z"/></svg>선생님 문자</a><a href="#/words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h13v16H6zM6 4C5 4 4.500 4.700 4.500 5.500v13c0 .8.5 1.500 1.500 1.500M9.500 8.500h6M9.500 12h6"/></svg>단어장</a><a href="#/board"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>게시판</a></nav></header><main></main><dialog id="deck" aria-label="단어 카드"></dialog>
+<div class="subj" role="navigation" aria-label="과목"><b>개인 공부</b><a href="#/">전체</a><a href="#/home">중국어</a></div>
+<header hidden><nav aria-label="중국어 메뉴"><a href="#/home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.5-2M4 12l1 1 1.5-2M4 18l1 1 1.5-2"/></svg>할 일</a><a href="#/lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg>수업</a><a href="#/messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 3.500V16H4z"/></svg>선생님 문자</a><a href="#/words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h13v16H6zM6 4C5 4 4.500 4.700 4.500 5.500v13c0 .8.5 1.500 1.500 1.500M9.500 8.500h6M9.500 12h6"/></svg>단어장</a><a href="#/board"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>게시판</a></nav></header><main></main><dialog id="deck" aria-label="단어 카드"></dialog>
 <script>/**
  * Hanzi Writer v3.7.3 | https://chanind.github.io/hanzi-writer
  */
@@ -166,6 +170,12 @@ function homeV(){const H=D.home,now=Date.now(),cl=H.classes.filter(c=>+at(c.at)+
  </div><div class="b"><h2>숙제와 할 일 ${a.length}개</h2>${a.length?`<div class="list">${a.map(taskV).join('')}</div>`:'<div class="card">남은 할 일이 없습니다.</div>'}${b.length?`<details><summary>끝냈거나 지난 것 ${b.length}개</summary>${b.map(taskV).join('')}</details>`:''}
  </div><div class="c"><h2>선생님이 보낸 문자</h2><div class="list">${D.messages.map((m,i)=>[m,i]).reverse().map(([m,i])=>`<div class="row"><div class="who">${when(m.date)} ${m.time}</div><b>${esc(m.title)}</b>${m.lines.some(l=>l.zh)?`<div class="zh" lang="zh">${m.lines.filter(l=>l.zh).map(l=>esc(l.zh)).join('<br>')}</div><div class="ko">${m.lines.filter(l=>l.zh).map(l=>esc(l.ko)).join('<br>')}</div>`:''}${m.words?`<a href="#/messages/${i}">병음과 단어 보기</a>`:''}</div>`).join('')}</div>
  </div><div class="i"><h2>수업 정보</h2><dl class="card">${H.info.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div></div>`}
+/* 전체 화면: 과목마다 카드 하나, 할 일은 과목을 합쳐 마감 순으로. 과목이 늘면 S에 한 줄, 위의 .subj에 링크 하나를 더한다. */
+function allV(){const H=D.home,now=Date.now(),c=H.classes.find(c=>+at(c.at)+36e5>now),L=D.lessons.at(-1),
+ S=[{name:'중국어',href:'#/home',rows:[['다음 수업',c?`${when(c.at)} ${c.text}`:'정해진 수업 없음'],['지금 배우는 과',`${+L.id}과`],['단어',`${allWords().length}개`]],links:[['#/lesson/'+L.id,'이어서 공부하기'],['#/words','단어장']],tasks:H.tasks}],
+ T=S.flatMap(s=>s.tasks.filter(t=>!done[t.id]&&(!t.due||+at(t.due)+36e5>now)).map(t=>({...t,kind:s.name}))).sort((a,b)=>(a.due?+at(a.due):9e15)-(b.due?+at(b.due):9e15));
+ return `<h1>전체</h1><div class="all"><div><h2>과목</h2>${S.map(s=>`<div class="card sc"><h3><a href="${s.href}">${s.name}</a></h3><dl>${s.rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="bar">${s.links.map(([h,t],i)=>`<a class="btn${i?'':' pri'}" href="${h}">${t}</a>`).join('')}</div></div>`).join('')}</div>
+ <div><h2>할 일 ${T.length}개</h2>${T.length?`<div class="list">${T.map(taskV).join('')}</div>`:'<div class="card">남은 할 일이 없습니다.</div>'}</div></div>`}
 function lessonsV(){return `<h1>수업</h1><div class="list" style="margin-top:10px">${[...D.lessons].reverse().map(l=>`<a class="item" href="#/lesson/${l.id}"><span class="no">${+l.id}과</span><div><div class="zh" lang="zh">${esc(l.title)}</div><div class="ko">${esc(l.ko)}</div></div></a>`).join('')}</div>`}
 function lessonV(id,sec='v0'){const l=D.lessons.find(x=>x.id===id);if(!l)return lessonsV();
  const ds=l.dialogues||[],vs=l.vocab||[],n=Math.max(ds.length,vs.length),L=`#/lesson/${id}/`,k=sec[0],i=+sec.slice(1)||0;
@@ -195,14 +205,14 @@ async function boardLoad(){const l=$('#bl');try{const a=await api('/posts');if(!
 document.addEventListener('submit',async e=>{if(e.target.id!=='bw')return;e.preventDefault();const b=$('#bw .pri'),m=$('#be'),name=$('#bn').value.trim(),text=$('#bt').value.trim(),fs=[...$('#bf').files];if(!text&&!fs.length){m.textContent='내용을 써 주세요.';return}
  b.disabled=true;try{localStorage.setItem('zh-name',name)}catch{}try{const ids=[];for(const f of fs){if(f.size>60*1048576)throw new Error(f.name+': 60MB가 넘습니다.');m.textContent=f.name+' 올리는 중';ids.push((await api('/files?name='+encodeURIComponent(f.name),{method:'POST',body:f,auth:1,slow:1})).id)}
  await api('/posts',{method:'POST',body:JSON.stringify({name,text,files:ids}),auth:1});m.textContent='올렸습니다.';$('#bt').value='';$('#bf').value='';boardLoad()}catch(x){m.textContent=x.message}b.disabled=false});
-function route(){if(!D)return;if(!BD)$('nav a[href="#/board"]')?.remove();inkOff();voices();const [,p='home',a,sec]=location.hash.split('/');$$('audio').forEach(x=>x.pause());
- $('main').innerHTML=p==='board'&&BD?boardV():p==='lesson'?lessonV(a,sec):p==='messages'?messagesV():p==='words'?wordsV():p==='lessons'?(D.lessons.length===1?lessonV(D.lessons[0].id):lessonsV()):homeV();
+function route(){if(!D)return;if(!BD)$('nav a[href="#/board"]')?.remove();inkOff();voices();const [,q,a,sec]=location.hash.split('/'),p=q||'all';$('header').hidden=p==='all';document.title=p==='all'?'개인 공부':'중국어 | 개인 공부';$$('.subj a').forEach((x,i)=>{const on=!i===(p==='all');x.classList.toggle('on',on);on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});$$('audio').forEach(x=>x.pause());
+ $('main').innerHTML=p==='all'?allV():p==='board'&&BD?boardV():p==='lesson'?lessonV(a,sec):p==='messages'?messagesV():p==='words'?wordsV():p==='lessons'?(D.lessons.length===1?lessonV(D.lessons[0].id):lessonsV()):homeV();
  $$('nav a').forEach(x=>x.classList.toggle('on',x.hash===(p==='lesson'?'#/lessons':'#/'+p)));
  $$('.talk').forEach(t=>{const r=$('.pick',t);if(r)pick(r)});idle();if(p==='board'&&BD)boardLoad();
  scrollTo(0,0);if(p==='messages'&&a)$('#m'+(+a))?.scrollIntoView();}
 addEventListener('hashchange',()=>{$('#deck').close();route()});
 $('#deck').addEventListener('close',()=>{if($('#deck').open)return;inkOff();$('#deck').innerHTML='';idle()});
-document.addEventListener('change',e=>{const id=e.target.dataset?.task;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];try{localStorage.setItem(LD,JSON.stringify(done))}catch{}if($('main h1').textContent==='할 일'){const y=scrollY;route();scrollTo(0,y)}else e.target.closest('.task').classList.toggle('done',e.target.checked)});
+document.addEventListener('change',e=>{const id=e.target.dataset?.task;if(!id)return;if(e.target.checked)done[id]=1;else delete done[id];try{localStorage.setItem(LD,JSON.stringify(done))}catch{}if(['할 일','전체'].includes($('main h1').textContent)){const y=scrollY;route();scrollTo(0,y)}else e.target.closest('.task').classList.toggle('done',e.target.checked)});
 document.addEventListener('input',e=>{if(e.target.id!=='q')return;const q=e.target.value.trim(),b=bare(q);$$('.quiz tr').forEach(r=>{const t=$$('td>span',r).map(x=>x.textContent);r.hidden=!!q&&!(t[0].includes(q)||(b&&bare(t[1]).includes(b))||t[2].toLowerCase().includes(q.toLowerCase()))})});
 document.addEventListener('click',async e=>{const b=e.target.closest('button'),td=e.target.closest('td');
  const r=!b&&e.target.closest('.pick');if(r)return pick(r);
