@@ -24,6 +24,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 Some English glosses: CC-CEDICT (CC BY-SA 4.0), https://www.mdbg.net/chinese/dictionary?page=cc-cedict
 
+Word recordings: Ministry of Education, R.O.C. (Taiwan), Revised Mandarin Chinese Dictionary (CC BY-ND 3.0 TW), via https://www.moedict.tw
+
 Stroke data: Make Me a Hanzi / hanzi-writer-data
 
 ARPHIC PUBLIC LICENSE
