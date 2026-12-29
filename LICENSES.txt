@@ -28,6 +28,27 @@ Word recordings: Ministry of Education, R.O.C. (Taiwan), Revised Mandarin Chines
 
 Word and syllable recordings (Mainland Mandarin): Audio-CMN (https://github.com/hugolpz/audio-cmn, CC BY-SA 4.0), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez, trimmed and joined
 
+More word recordings, trimmed (Wikimedia Commons, Lingua Libre and Shtooka):
+不客气: https://upload.wikimedia.org/wikipedia/commons/5/52/LL-Q9192_%28cmn%29-Luilui6666-%E4%B8%8D%E5%AE%A2%E6%B0%94.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, Luilui6666, CC BY-SA 4.0
+中国: https://upload.wikimedia.org/wikipedia/commons/f/fa/LL-Q9192_%28cmn%29-Luilui6666-%E4%B8%AD%E5%9B%BD.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, Luilui6666, CC BY-SA 4.0
+为了: https://upload.wikimedia.org/wikipedia/commons/d/de/LL-Q9192_%28cmn%29-Jouketou-%E4%B8%BA%E4%BA%86.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, Jouketou, CC BY-SA 4.0
+你好: https://upload.wikimedia.org/wikipedia/commons/7/77/LL-Q9192_%28cmn%29-Luilui6666-%E4%BD%A0%E5%A5%BD.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, Luilui6666, CC BY-SA 4.0
+台北: https://upload.wikimedia.org/wikipedia/commons/7/7f/LL-Q9192_%28cmn%29-Luilui6666-%E5%8F%B0%E5%8C%97.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, Luilui6666, CC BY-SA 4.0
+台湾: https://upload.wikimedia.org/wikipedia/commons/3/3d/LL-Q9192_%28cmn%29-Luilui6666-%E5%8F%B0%E6%B9%BE.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, Luilui6666, CC BY-SA 4.0
+吃饭: https://upload.wikimedia.org/wikipedia/commons/6/66/LL-Q9192_%28cmn%29-Luilui6666-%E5%90%83%E9%A5%AD.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, Luilui6666, CC BY-SA 4.0
+听写: https://upload.wikimedia.org/wikipedia/commons/c/c1/Zh-t%C4%ABngxi%C4%9B.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, DerbethBot, CC BY 2.0 fr
+啤酒: https://upload.wikimedia.org/wikipedia/commons/f/f0/Zh-p%C3%ADji%C7%94.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, DerbethBot, CC BY 2.0 fr
+家人: https://upload.wikimedia.org/wikipedia/commons/1/16/LL-Q9192_%28cmn%29-Luilui6666-%E5%AE%B6%E4%BA%BA.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, Luilui6666, CC BY-SA 4.0
+手机: https://upload.wikimedia.org/wikipedia/commons/5/54/LL-Q9192_%28cmn%29-Luilui6666-%E6%89%8B%E6%9C%BA.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, Luilui6666, CC BY-SA 4.0
+拼音: https://upload.wikimedia.org/wikipedia/commons/d/de/LL-Q9192_%28cmn%29-Luilui6666-%E6%8B%BC%E9%9F%B3.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, Luilui6666, CC BY-SA 4.0
+日本: https://upload.wikimedia.org/wikipedia/commons/b/be/LL-Q9192_%28cmn%29-Luilui6666-%E6%97%A5%E6%9C%AC.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, Luilui6666, CC BY-SA 4.0
+朋友: https://upload.wikimedia.org/wikipedia/commons/c/ca/Zh-p%C3%A9ngyou.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, DerbethBot, CC BY 2.0 fr
+欢迎光临: https://upload.wikimedia.org/wikipedia/commons/4/47/Zh-cmn-%E6%AD%A1%E8%BF%8E%E5%85%89%E8%87%A8.opus?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, Wyang, CC BY-SA 3.0
+比如: https://upload.wikimedia.org/wikipedia/commons/b/b9/LL-Q9192_%28cmn%29-CanonNi-%E6%AF%94%E5%A6%82.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, CanonNi, CC0
+没关系: https://upload.wikimedia.org/wikipedia/commons/2/2f/Zh-m%C3%A9igu%C4%81nxi.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, DerbethBot, CC BY 2.0 fr
+苹果: https://upload.wikimedia.org/wikipedia/commons/9/98/LL-Q9192_%28cmn%29-Luilui6666-%E8%8B%B9%E6%9E%9C.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, Luilui6666, CC BY-SA 4.0
+道歉: https://upload.wikimedia.org/wikipedia/commons/6/6a/LL-Q9192_%28cmn%29-CanonNi-%E9%81%93%E6%AD%89.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, CanonNi, CC0
+
 Chinese font: AR PL UKai CN, reduced to the characters used here (Arphic Public License, text below)
 
 Stroke data: Make Me a Hanzi / hanzi-writer-data
