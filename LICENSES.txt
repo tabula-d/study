@@ -49,7 +49,7 @@ More word recordings, trimmed (Wikimedia Commons, Lingua Libre and Shtooka):
 苹果: https://upload.wikimedia.org/wikipedia/commons/9/98/LL-Q9192_%28cmn%29-Luilui6666-%E8%8B%B9%E6%9E%9C.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, Luilui6666, CC BY-SA 4.0
 道歉: https://upload.wikimedia.org/wikipedia/commons/6/6a/LL-Q9192_%28cmn%29-CanonNi-%E9%81%93%E6%AD%89.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original, CanonNi, CC0
 
-Chinese font: AR PL UKai CN, reduced to the characters used here (Arphic Public License, text below)
+Chinese font: AR PL UKai CN, reduced to the characters used here and redrawn with the stroke data below (Arphic Public License, text below)
 
 Stroke data: Make Me a Hanzi / hanzi-writer-data
 
